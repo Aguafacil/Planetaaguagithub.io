@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planeta Água e Gás - Água Mineral de Qualidade</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-tint"></i> Planeta Água e Gás</h1>
+                <p>Água mineral de qualidade para sua família</p>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>(71) 98815-0072</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Seg-Sáb: 08:00-17:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Bem-vindo ao Planeta Água e Gás</h2>
+                <p>Água mineral pura e refrescante direto na sua casa</p>
+                <div class="customer-type-selection">
+                    <h3>Como deseja continuar?</h3>
+                    <div class="customer-buttons">
+                        <button class="btn btn-primary" onclick="selectCustomerType('existing')">
+                            <i class="fas fa-user-check"></i>
+                            Já sou cliente
+                        </button>
+                        <button class="btn btn-secondary" onclick="selectCustomerType('new')">
+                            <i class="fas fa-user-plus"></i>
+                            Novo cliente
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Form -->
+    <section id="customer-form" class="customer-form hidden">
+        <div class="container">
+            <div class="form-card">
+                <h3><i class="fas fa-user-edit"></i> Dados do Cliente</h3>
+                <form id="customerDataForm">
+                    <div class="form-group">
+                        <label for="customerName">Nome Completo</label>
+                        <input type="text" id="customerName" name="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Telefone</label>
+                        <input type="tel" id="customerPhone" name="customerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerAddress">Endereço Completo</label>
+                        <textarea id="customerAddress" name="customerAddress" rows="3" required></textarea>
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="proceedToProducts()">
+                        Continuar <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products-section" class="products hidden">
+        <div class="container">
+            <h2><i class="fas fa-shopping-cart"></i> Nossos Produtos</h2>
+            
+            <!-- Águas Minerais -->
+            <div class="product-category">
+                <h3>Águas Minerais</h3>
+                <div class="products-grid">
+                    <div class="product-card" data-product="agua_milfontes">
+                        <img src="images/1001323838.jpg" alt="Água Mineral Milfontes">
+                        <div class="product-info">
+                            <h4>Água Mineral Milfontes</h4>
+                            <p class="price">R$ 11,00</p>
+                            <p class="description">Água mineral de qualidade superior</p>
+                            <button class="btn btn-select" onclick="selectProduct('agua_milfontes', 'Água Mineral Milfontes', 11.00)">
+                                Selecionar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-product="agua_indaia">
+                        <img src="images/1000241364.jpg" alt="Água Mineral Indaiá">
+                        <div class="product-info">
+                            <h4>Água Mineral Indaiá</h4>
+                            <p class="price">R$ 16,00</p>
+                            <p class="description">Água mineral Indaiá, refrescante e pura</p>
+                            <button class="btn btn-select" onclick="selectProduct('agua_indaia', 'Água Mineral Indaiá', 16.00)">
+                                Selecionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Garrafões -->
+            <div class="product-category">
+                <h3>Garrafões</h3>
+                <div class="products-grid">
+                    <div class="product-card" data-product="garrafao_milfontes">
+                        <img src="images/1000194138.jpg" alt="Garrafão Completo Milfontes">
+                        <div class="product-info">
+                            <h4>Garrafão Completo Milfontes</h4>
+                            <p class="price">R$ 35,00</p>
+                            <p class="description">Garrafão de água mineral Milfontes, pronto para uso</p>
+                            <button class="btn btn-select" onclick="selectProduct('garrafao_milfontes', 'Garrafão Completo Milfontes', 35.00)">
+                                Selecionar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-product="garrafao_indaia">
+                        <img src="images/1002174764.jpg" alt="Garrafão Completo Indaiá">
+                        <div class="product-info">
+                            <h4>Garrafão Completo Indaiá</h4>
+                            <p class="price">R$ 45,00</p>
+                            <p class="description">Garrafão de água mineral Indaiá, completo e prático</p>
+                            <button class="btn btn-select" onclick="selectProduct('garrafao_indaia', 'Garrafão Completo Indaiá', 45.00)">
+                                Selecionar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-product="garrafao_vazio">
+                        <img src="images/1000841742.jpg" alt="Garrafão Vazio">
+                        <div class="product-info">
+                            <h4>Garrafão Vazio</h4>
+                            <p class="price">R$ 25,00</p>
+                            <p class="description">Garrafão vazio para troca ou compra</p>
+                            <button class="btn btn-select" onclick="selectProduct('garrafao_vazio', 'Garrafão Vazio', 25.00)">
+                                Selecionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pacotes -->
+            <div class="product-category">
+                <h3>Pacotes Promocionais</h3>
+                <div class="products-grid">
+                    <div class="product-card featured" data-product="pacote_bronze_milfontes">
+                        <div class="badge">Bronze</div>
+                        <img src="images/1002174768.jpg" alt="Pacote Bronze Milfontes">
+                        <div class="product-info">
+                            <h4>Pacote Bronze Milfontes</h4>
+                            <p class="price">R$ 50,00</p>
+                            <p class="description">R$5,00 de desconto, apenas para águas Milfontes</p>
+                            <button class="btn btn-select" onclick="selectProduct('pacote_bronze_milfontes', 'Pacote Bronze Milfontes', 50.00)">
+                                Selecionar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card featured" data-product="pacote_prata_milfontes">
+                        <div class="badge">Prata</div>
+                        <img src="images/1002174770.jpg" alt="Pacote Prata Milfontes">
+                        <div class="product-info">
+                            <h4>Pacote Prata Milfontes</h4>
+                            <p class="price">R$ 110,00</p>
+                            <p class="description">Pague 10 águas e retire 12. Duas águas de bonificação</p>
+                            <button class="btn btn-select" onclick="selectProduct('pacote_prata_milfontes', 'Pacote Prata Milfontes', 110.00)">
+                                Selecionar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card featured" data-product="pacote_ouro_milfontes">
+                        <div class="badge">Ouro</div>
+                        <img src="images/1002174766.jpg" alt="Pacote Ouro Milfontes">
+                        <div class="product-info">
+                            <h4>Pacote Ouro Milfontes</h4>
+                            <p class="price">R$ 165,00</p>
+                            <p class="description">Pague 15 águas e retire 18. Três águas de bonificação</p>
+                            <button class="btn btn-select" onclick="selectProduct('pacote_ouro_milfontes', 'Pacote Ouro Milfontes', 165.00)">
+                                Selecionar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card featured" data-product="pacote_bronze_indaia">
+                        <div class="badge">Bronze Indaiá</div>
+                        <img src="images/1000277692.jpg" alt="Pacote Bronze Indaiá">
+                        <div class="product-info">
+                            <h4>Pacote Bronze Indaiá</h4>
+                            <p class="price">R$ 75,00</p>
+                            <p class="description">Direito a retirada de 5 águas Indaiá</p>
+                            <button class="btn btn-select" onclick="selectProduct('pacote_bronze_indaia', 'Pacote Bronze Indaiá', 75.00)">
+                                Selecionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Summary -->
+    <section id="order-summary" class="order-summary hidden">
+        <div class="container">
+            <div class="summary-card">
+                <h3><i class="fas fa-clipboard-list"></i> Resumo do Pedido</h3>
+                <div id="selected-product" class="selected-product"></div>
+                
+                <div class="quantity-selector">
+                    <label for="quantity">Quantidade:</label>
+                    <select id="quantity" name="quantity">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+
+                <div class="payment-methods">
+                    <h4>Forma de Pagamento:</h4>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="dinheiro">
+                            <span><i class="fas fa-money-bill-wave"></i> Dinheiro</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="cartao">
+                            <span><i class="fas fa-credit-card"></i> Cartão</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="pix">
+                            <span><i class="fas fa-qrcode"></i> Pix</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="pix-info" class="pix-info hidden">
+                    <h4>Chave Pix:</h4>
+                    <div class="pix-key">
+                        <input type="text" id="pix-key-input" value="00020126920014br.gov.bcb.pix0136e269b01d-745d-4740-9ed2-8b5fe72ffedb0230PAGAMENTO DE PRODUTOS DO SITE 5204000053039865802BR5920Rafael Santos Bomfim6008Salvador62290525SUMUP202508160356376934546304B25A" readonly>
+                        <button class="btn btn-copy" onclick="copyPixKey()">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                    <p class="pix-info-text">
+                        <strong>Favorecido:</strong> Rafael Santos Bomfim<br>
+                        <strong>Banco:</strong> SumUp
+                    </p>
+                </div>
+
+                <div class="total-price">
+                    <h4>Total: <span id="total-amount">R$ 0,00</span></h4>
+                </div>
+
+                <div class="order-actions">
+                    <button class="btn btn-secondary" onclick="backToProducts()">
+                        <i class="fas fa-arrow-left"></i> Voltar
+                    </button>
+                    <button class="btn btn-success" onclick="sendOrder()">
+                        <i class="fab fa-whatsapp"></i> Enviar Pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-tint"></i> Planeta Água e Gás</h4>
+                    <p>Água mineral de qualidade para sua família</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-clock"></i> Horário de Funcionamento</h4>
+                    <p>Segunda a Sábado: 08:00 às 17:00</p>
+                    <p>Domingo e Feriado: Fechado</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-phone"></i> Contato</h4>
+                    <p><i class="fab fa-whatsapp"></i> (71) 98815-0072</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Salvador - BA</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Planeta Água e Gás. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
